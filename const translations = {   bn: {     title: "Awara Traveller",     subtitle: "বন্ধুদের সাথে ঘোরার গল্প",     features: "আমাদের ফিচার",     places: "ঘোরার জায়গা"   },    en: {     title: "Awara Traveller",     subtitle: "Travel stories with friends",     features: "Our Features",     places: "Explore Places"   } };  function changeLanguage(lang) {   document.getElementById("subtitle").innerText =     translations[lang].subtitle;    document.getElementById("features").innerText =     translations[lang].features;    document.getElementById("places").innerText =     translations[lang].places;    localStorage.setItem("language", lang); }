@@ -1,0 +1,7 @@
+<button onclick="changeLanguage('bn')">
+  বাংলা
+</button>
+
+<button onclick="changeLanguage('en')">
+  English
+</button>
