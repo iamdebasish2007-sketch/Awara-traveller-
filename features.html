@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awara Traveller</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #090e1a; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
+
+    /* Moving Parallax Hero */
+    .hero {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -15% 0;
+      background-image: linear-gradient(rgba(9, 14, 26, 0.5), rgba(9, 14, 26, 0.9)),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80");
+      background-position: center;
+      background-size: cover;
+      z-index: -1;
+      will-change: transform;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 7vw, 4rem);
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #818cf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 4s linear infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .typing-line {
+      font-size: 1.15rem;
+      color: #7dd3fc;
+      min-height: 1.8em;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: #38bdf8;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero p { max-width: 600px; color: #e2e8f0; margin-bottom: 1.6rem; }
+
+    .btn {
+      background: #38bdf8;
+      color: #090e1a;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .btn:hover, .btn:active {
+      transform: translateY(-3px) scale(1.03);
+      background: #7dd3fc;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Moving Marquee Ticker */
+    .marquee-wrap {
+      background: #111827;
+      border-top: 1px solid #1e293b;
+      border-bottom: 1px solid #1e293b;
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeMove 18s linear infinite;
+    }
+
+    .marquee-track span {
+      display: inline-block;
+      margin: 0 1.5rem;
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .section-title { font-size: 1.55rem; margin-bottom: 1.1rem; color: #38bdf8; }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .card {
+      background: #162033;
+      border: 1px solid #2a3954;
+      border-radius: 14px;
+      padding: 1.2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover, .card:active {
+      transform: translateY(-6px);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.18);
+    }
+    .card h3 { margin-bottom: 0.45rem; }
+    .card p { color: #cbd5e1; font-size: 0.95rem; }
+
+    /* Floating Badge Animation */
+    .float-icon {
+      display: inline-block;
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #162033; color: #f8fafc; border: 1px solid #475569;
+      padding: 0.45rem 0.95rem; border-radius: 8px; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn.active {
+      background: #38bdf8; color: #090e1a; border-color: #38bdf8; font-weight: 700;
+      transform: scale(1.05);
+    }
+
+    .panel {
+      background: #162033;
+      border: 1px solid #2a3954;
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label { display: block; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 0.25rem; }
+    input {
+      width: 100%; padding: 0.55rem 0.75rem; border-radius: 8px;
+      border: 1px solid #475569; background: #090e1a; color: #f8fafc;
+    }
+
+    .result-box {
+      background: #090e1a; border: 1px solid #38bdf8; border-radius: 10px;
+      padding: 0.85rem; color: #7dd3fc; font-weight: 600; margin-top: 0.85rem;
+    }
+
+    .checklist { list-style: none; display: grid; gap: 0.6rem; margin: 1rem 0; }
+    .checklist li {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: #090e1a; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #2a3954;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .checklist input[type="checkbox"] { width: auto; accent-color: #38bdf8; transform: scale(1.2); }
+    .checklist li.done { opacity: 0.65; }
+    .checklist li.done span { text-decoration: line-through; color: #94a3b8; }
+
+    .inline-add { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .inline-add input { flex: 1; }
+
+    footer { text-align: center; padding: 2rem 1rem; color: #94a3b8; border-top: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <h1 id="heroTitle">Awara Traveller</h1>
+    <div class="typing-line"><span id="typedText"></span><span class="cursor"></span></div>
+    <p>Travel stories with friends, live trip planners, shared budgets, and favorite destinations in motion.</p>
+    <a href="#tools" class="btn">Explore Interactive Tools</a>
+  </header>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>🏔️ Himalayan Roadtrips</span>
+      <span>🌊 Weekend Beach Escapes</span>
+      <span>🌲 Forest Camping</span>
+      <span>🧭 Friends Travel Log</span>
+      <span>💰 Smart Budget Splitter</span>
+      <span>🏔️ Himalayan Roadtrips</span>
+      <span>🌊 Weekend Beach Escapes</span>
+      <span>🌲 Forest Camping</span>
+      <span>🧭 Friends Travel Log</span>
+      <span>💰 Smart Budget Splitter</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <h2 class="section-title reveal">Our Features</h2>
+    <div class="grid reveal">
+      <div class="card">
+        <div class="float-icon">🗺️</div>
+        <h3>Trip Plans & Routes</h3>
+        <p>Day-by-day schedules, travel routes, and must-visit spots for every adventure.</p>
+      </div>
+      <div class="card">
+        <div class="float-icon">💸</div>
+        <h3>Budget Splitter</h3>
+        <p>Calculate total expenses and split costs per person among friends in seconds.</p>
+      </div>
+      <div class="card">
+        <div class="float-icon">🎒</div>
+        <h3>Smart Checklists</h3>
+        <p>Interactive packing tracker and instant trip note cards for the whole squad.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title reveal">Destinations</h2>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-type="all">All</button>
+      <button class="filter-btn" data-type="hill">Hills</button>
+      <button class="filter-btn" data-type="sea">Beaches</button>
+      <button class="filter-btn" data-type="forest">Forests</button>
+    </div>
+
+    <div class="grid reveal" id="spotsGrid">
+      <div class="card spot" data-type="hill">
+        <h3>Misty Mountains</h3>
+        <p>Chilly mornings, scenic viewpoints, and roadside tea breaks.</p>
+      </div>
+      <div class="card spot" data-type="sea">
+        <h3>Coastal Escape</h3>
+        <p>Sunset walks by the shore, fresh seafood, and a relaxing weekend getaway.</p>
+      </div>
+      <div class="card spot" data-type="forest">
+        <h3>Green Wilderness</h3>
+        <p>Nature trails, birdwatching, and peaceful campfires under the trees.</p>
+      </div>
+    </div>
+
+    <div id="tools"></div>
+
+    <h2 class="section-title reveal">1. Trip Budget Calculator</h2>
+    <div class="panel reveal">
+      <div class="form-grid">
+        <div>
+          <label for="totalCost">Total Estimated Cost (₹)</label>
+          <input type="number" id="totalCost" placeholder="e.g., 12000" min="0" />
+        </div>
+        <div>
+          <label for="peopleCount">Number of Friends</label>
+          <input type="number" id="peopleCount" placeholder="e.g., 4" min="1" />
+        </div>
+      </div>
+      <button type="button" class="btn" id="calcBtn">Calculate Per Person</button>
+      <div class="result-box" id="calcResult">Cost per person will appear here.</div>
+    </div>
+
+    <h2 class="section-title reveal">2. Trip Packing Checklist</h2>
+    <div class="panel reveal">
+      <p style="color:#cbd5e1; font-size:0.95rem;">Check off items as you pack for the trip:</p>
+      <ul class="checklist" id="checklist">
+        <li><input type="checkbox" /> <span>ID Card & Travel Tickets</span></li>
+        <li><input type="checkbox" /> <span>Power Bank & Chargers</span></li>
+        <li><input type="checkbox" /> <span>First-Aid Kit & Medicines</span></li>
+        <li><input type="checkbox" /> <span>Jacket / Raincoat</span></li>
+      </ul>
+      <div class="inline-add">
+        <input type="text" id="newItemInput" placeholder="Add new item (e.g., Camera)" />
+        <button type="button" class="btn" id="addItemBtn">Add</button>
+      </div>
+    </div>
+
+    <h2 class="section-title reveal">3. Add a Trip Note</h2>
+    <div class="panel reveal">
+      <div class="form-grid">
+        <div>
+          <label for="tripPlace">Destination Name</label>
+          <input type="text" id="tripPlace" placeholder="e.g., Darjeeling / Digha" />
+        </div>
+        <div>
+          <label for="tripNote">Quick Plan or Experience</label>
+          <input type="text" id="tripNote" placeholder="e.g., 2 Nights 3 Days, Tiger Hill sunrise" />
+        </div>
+      </div>
+      <button type="button" class="btn" id="addTripBtn">Add Card</button>
+      <div class="grid" id="customTrips" style="margin-top:1.2rem; margin-bottom:0;"></div>
+    </div>
+  </main>
+
+  <footer>
+    Awara Traveller — A Moving Travel Experience with Friends
+  </footer>
+
+  <script>
+    // Smooth Parallax Scroll Effect (Works on Mobile & Desktop)
+    const heroBg = document.getElementById("heroBg");
+    const heroTitle = document.getElementById("heroTitle");
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      if (scrollY < 700) {
+        heroBg.style.transform = `translateY(${scrollY * 0.35}px) scale(1.08)`;
+        heroTitle.style.transform = `translateY(${scrollY * 0.15}px)`;
+      }
+    }, { passive: true });
+
+    // Auto Typing Effect
+    const phrases = [
+      "Explore New Horizons Together...",
+      "Plan Trips, Split Budgets Easily...",
+      "Collect Memories, Not Things..."
+    ];
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+    const typedText = document.getElementById("typedText");
+
+    function typeLoop() {
+      const current = phrases[phraseIndex];
+      typedText.textContent = deleting
+        ? current.substring(0, charIndex--)
+        : current.substring(0, charIndex++);
+
+      let speed = deleting ? 40 : 80;
+      if (!deleting && charIndex === current.length + 1) {
+        deleting = true;
+        speed = 1400;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 350;
+      }
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Category Filter
+    const buttons = document.querySelectorAll(".filter-btn");
+    const spots = document.querySelectorAll(".spot");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const type = btn.dataset.type;
+        spots.forEach((spot) => {
+          spot.style.display = type === "all" || spot.dataset.type === type ? "block" : "none";
+        });
+      });
+    });
+
+    // Budget Calculator
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const total = parseFloat(document.getElementById("totalCost").value);
+      const people = parseInt(document.getElementById("peopleCount").value, 10);
+      const resultBox = document.getElementById("calcResult");
+
+      if (isNaN(total) || total <= 0 || isNaN(people) || people <= 0) {
+        resultBox.textContent = "Please enter a valid total cost and number of friends.";
+        return;
+      }
+      const perPerson = (total / people).toFixed(2);
+      resultBox.textContent = `For ${people} friends, cost per person is ₹${perPerson}`;
+    });
+
+    // Packing Checklist
+    const checklist = document.getElementById("checklist");
+    checklist.addEventListener("change", (e) => {
+      if (e.target.type === "checkbox") {
+        e.target.closest("li").classList.toggle("done", e.target.checked);
+      }
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const input = document.getElementById("newItemInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement("li");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      const span = document.createElement("span");
+      span.textContent = text;
+      li.append(cb, span);
+      checklist.appendChild(li);
+      input.value = "";
+    });
+
+    // Custom Trip Note Card
+    document.getElementById("addTripBtn").addEventListener("click", () => {
+      const place = document.getElementById("tripPlace").value.trim();
+      const note = document.getElementById("tripNote").value.trim();
+      if (!place || !note) return;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      const h3 = document.createElement("h3");
+      h3.textContent = place;
+      const p = document.createElement("p");
+      p.textContent = note;
+      card.append(h3, p);
+
+      document.getElementById("customTrips").appendChild(card);
+      document.getElementById("tripPlace").value = "";
+      document.getElementById("tripNote").value = "";
+    });
+  </script>
+</body>
+</html>
