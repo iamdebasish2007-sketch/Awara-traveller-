@@ -12,3 +12,22 @@
 ## ভবিষ্যতের পরিকল্পনা
 * ঘোরার জায়গাগুলোর তালিকা আপডেট করা
 * নতুন ট্রিপের নোট ও গাইড যুক্ত করা
+control+Shift+m
+Awara Traveller
+
+This is a travel-related project. Various travel destinations and information can be found here.
+
+Awara Traveller 🌍✈️
+
+A place to organize travel stories with friends, trip plans, favorite destinations, and memories.
+
+What We Do
+
+• Explore new places with friends
+• Share travel plans, budgets, and essential checklists
+• Save the best moments, photos, and experiences from our trips
+
+Future Plans
+
+• Update the list of travel destinations
+• Add new trip notes and guides
