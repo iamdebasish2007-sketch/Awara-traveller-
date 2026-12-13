@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awara Traveller</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+
+    .hero {
+      min-height: 65vh;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.85)),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80");
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); margin-bottom: 0.75rem; }
+    .hero p { max-width: 600px; color: #e2e8f0; margin-bottom: 1.5rem; }
+    .btn {
+      background: #38bdf8; color: #0f172a; text-decoration: none;
+      padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .btn:hover { background: #7dd3fc; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    .section-title { font-size: 1.5rem; margin-bottom: 1.1rem; color: #38bdf8; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .card h3 { margin-bottom: 0.45rem; }
+    .card p { color: #cbd5e1; font-size: 0.95rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+      padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer;
+    }
+    .filter-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; font-weight: 700; }
+
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    label { display: block; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 0.25rem; }
+    input, textarea {
+      width: 100%; padding: 0.55rem 0.75rem; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #f8fafc;
+    }
+
+    .result-box {
+      background: #0f172a; border: 1px solid #38bdf8; border-radius: 10px;
+      padding: 0.85rem; color: #7dd3fc; font-weight: 600; margin-top: 0.85rem;
+    }
+
+    .checklist { list-style: none; display: grid; gap: 0.6rem; margin: 1rem 0; }
+    .checklist li {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: #0f172a; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #334155;
+    }
+    .checklist input[type="checkbox"] { width: auto; accent-color: #38bdf8; transform: scale(1.2); }
+    .checklist li.done span { text-decoration: line-through; color: #94a3b8; }
+
+    .inline-add { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .inline-add input { flex: 1; }
+
+    footer { text-align: center; padding: 2rem 1rem; color: #94a3b8; border-top: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Awara Traveller</h1>
+    <p>বন্ধুদের সাথে ঘোরার গল্প, ভ্রমণের পরিকল্পনা, বাজেট এবং প্রিয় জায়গাগুলোর নোট এক জায়গায়।</p>
+    <a href="#tools" class="btn">ফিচারগুলো ব্যবহার করুন</a>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">ঘোরার জায়গা</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-type="all">সব</button>
+      <button class="filter-btn" data-type="hill">পাহাড়</button>
+      <button class="filter-btn" data-type="sea">সমুদ্র</button>
+      <button class="filter-btn" data-type="forest">জঙ্গল</button>
+    </div>
+
+    <div class="grid" id="spotsGrid">
+      <div class="card spot" data-type="hill">
+        <h3>পাহাড়ি ভোর</h3>
+        <p>ঠান্ডা হাওয়া, ভিউ পয়েন্ট আর চা-বিরতির প্ল্যান।</p>
+      </div>
+      <div class="card spot" data-type="sea">
+        <h3>সমুদ্রের পাড়</h3>
+        <p>সানসেট ওয়াক, সি-ফুড ট্রাই আর আরামদায়ক ট্রিপ।</p>
+      </div>
+      <div class="card spot" data-type="forest">
+        <h3>সবুজ অরণ্য</h3>
+        <p>নেচার ট্রেইল, পাখি দেখা আর শান্ত পরিবেশে সময় কাটানো।</p>
+      </div>
+    </div>
+
+    <div id="tools"></div>
+
+    <h2 class="section-title">১. ট্রিপ বাজেট ক্যালকুলেটর</h2>
+    <div class="panel">
+      <div class="form-grid">
+        <div>
+          <label for="totalCost">মোট আনুমানিক খরচ (₹)</label>
+          <input type="number" id="totalCost" placeholder="যেমন: 12000" min="0" />
+        </div>
+        <div>
+          <label for="peopleCount">কতজন বন্ধু যাচ্ছেন</label>
+          <input type="number" id="peopleCount" placeholder="যেমন: 4" min="1" />
+        </div>
+      </div>
+      <button type="button" class="btn" id="calcBtn">জনপ্রতি খরচ হিসাব করুন</button>
+      <div class="result-box" id="calcResult">জনপ্রতি খরচ এখানে দেখাবে।</div>
+    </div>
+
+    <h2 class="section-title">২. ট্রিপ প্যাকিং চেকলিস্ট</h2>
+    <div class="panel">
+      <p style="color:#cbd5e1; font-size:0.95rem;">যাওয়ার আগে কোন জিনিসগুলো নেওয়া হয়েছে তা টিক দিয়ে রাখুন:</p>
+      <ul class="checklist" id="checklist">
+        <li><input type="checkbox" /> <span>আইডি কার্ড ও টিকিট</span></li>
+        <li><input type="checkbox" /> <span>পাওয়ার ব্যাংক ও চার্জার</span></li>
+        <li><input type="checkbox" /> <span>প্রয়োজনীয় ওষুধ ও ফার্স্ট এইড</span></li>
+        <li><input type="checkbox" /> <span>জ্যাকেট / রেইনকোট</span></li>
+      </ul>
+      <div class="inline-add">
+        <input type="text" id="newItemInput" placeholder="নতুন জিনিস যোগ করুন (যেমন: ক্যামেরা)" />
+        <button type="button" class="btn" id="addItemBtn">যোগ করুন</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">৩. নতুন ট্রিপ নোট যোগ করুন</h2>
+    <div class="panel">
+      <div class="form-grid">
+        <div>
+          <label for="tripPlace">জায়গার নাম</label>
+          <input type="text" id="tripPlace" placeholder="যেমন: দার্জিলিং / দিঘা" />
+        </div>
+        <div>
+          <label for="tripNote">সংক্ষিপ্ত প্ল্যান বা অভিজ্ঞতা</label>
+          <input type="text" id="tripNote" placeholder="যেমন: ২ রাত ৩ দিন, টাইগার হিল সানরাইজ" />
+        </div>
+      </div>
+      <button type="button" class="btn" id="addTripBtn">কার্ড যোগ করুন</button>
+      <div class="grid" id="customTrips" style="margin-top:1.2rem; margin-bottom:0;"></div>
+    </div>
+  </main>
+
+  <footer>
+    Awara Traveller — বন্ধুদের সাথে ঘুরে বেড়ানোর প্রোজেক্ট
+  </footer>
+
+  <script>
+    // ক্যাটাগরি ফিল্টার
+    const buttons = document.querySelectorAll(".filter-btn");
+    const spots = document.querySelectorAll(".spot");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const type = btn.dataset.type;
+        spots.forEach((spot) => {
+          spot.style.display = type === "all" || spot.dataset.type === type ? "block" : "none";
+        });
+      });
+    });
+
+    // বাজেট ক্যালকুলেটর
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const total = parseFloat(document.getElementById("totalCost").value);
+      const people = parseInt(document.getElementById("peopleCount").value, 10);
+      const resultBox = document.getElementById("calcResult");
+
+      if (isNaN(total) || total <= 0 || isNaN(people) || people <= 0) {
+        resultBox.textContent = "দয়া করে সঠিক খরচ এবং বন্ধুদের সংখ্যা দিন।";
+        return;
+      }
+      const perPerson = (total / people).toFixed(2);
+      resultBox.textContent = `মোট ${people} জনের জন্য জনপ্রতি খরচ: ₹${perPerson}`;
+    });
+
+    // চেকলিস্ট
+    const checklist = document.getElementById("checklist");
+    checklist.addEventListener("change", (e) => {
+      if (e.target.type === "checkbox") {
+        e.target.closest("li").classList.toggle("done", e.target.checked);
+      }
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const input = document.getElementById("newItemInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement("li");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      const span = document.createElement("span");
+      span.textContent = text;
+      li.append(cb, span);
+      checklist.appendChild(li);
+      input.value = "";
+    });
+
+    // কাস্টম ট্রিপ কার্ড
+    document.getElementById("addTripBtn").addEventListener("click", () => {
+      const place = document.getElementById("tripPlace").value.trim();
+      const note = document.getElementById("tripNote").value.trim();
+      if (!place || !note) return;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      const h3 = document.createElement("h3");
+      h3.textContent = place;
+      const p = document.createElement("p");
+      p.textContent = note;
+      card.append(h3, p);
+
+      document.getElementById("customTrips").appendChild(card);
+      document.getElementById("tripPlace").value = "";
+      document.getElementById("tripNote").value = "";
+    });
+  </script>
+</body>
+</html>
