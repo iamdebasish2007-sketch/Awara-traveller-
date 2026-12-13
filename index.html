@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awara Traveller</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+
+    .hero {
+      min-height: 70vh;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.8)),
+        url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80");
+      background-attachment: fixed;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin-bottom: 0.75rem; }
+    .hero p { max-width: 600px; color: #e2e8f0; margin-bottom: 1.5rem; }
+    .btn {
+      background: #38bdf8; color: #0f172a; text-decoration: none;
+      padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 700;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 3rem 1.25rem; }
+    .section-title { font-size: 1.6rem; margin-bottom: 1.25rem; color: #38bdf8; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .card h3 { margin-bottom: 0.5rem; }
+    .card p { color: #cbd5e1; font-size: 0.95rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+      padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer;
+    }
+    .filter-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; font-weight: 700; }
+
+    footer { text-align: center; padding: 2rem 1rem; color: #94a3b8; border-top: 1px solid #1e293b; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Awara Traveller</h1>
+    <p>বন্ধুদের সাথে ঘোরার গল্প, ভ্রমণের পরিকল্পনা, বাজেট এবং প্রিয় জায়গাগুলোর নোট এক জায়গায়।</p>
+    <a href="#spots" class="btn">জায়গাগুলো দেখুন</a>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">আমাদের ফিচার</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>ট্রিপ প্ল্যান ও রুট</h3>
+        <p>কোন দিন কোথায় যাব, কীভাবে যাব এবং কোন পয়েন্টগুলো মিস করা যাবে না তার রূপরেখা।</p>
+      </div>
+      <div class="card">
+        <h3>বাজেট হিসাব</h3>
+        <p>যাতায়াত, থাকা ও খাওয়ার আনুমানিক খরচ আগেভাগে গুছিয়ে রাখার সহজ নোট।</p>
+      </div>
+      <div class="card">
+        <h3>স্মৃতি ও লগ</h3>
+        <p>প্রতিটি ট্রিপ শেষে ভালো-লাগা মুহূর্ত আর দরকারি অভিজ্ঞতা জমিয়ে রাখা।</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="spots">ঘোরার জায়গা</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-type="all">সব</button>
+      <button class="filter-btn" data-type="hill">পাহাড়</button>
+      <button class="filter-btn" data-type="sea">সমুদ্র</button>
+      <button class="filter-btn" data-type="forest">জঙ্গল</button>
+    </div>
+
+    <div class="grid" id="spotsGrid">
+      <div class="card spot" data-type="hill">
+        <h3>পাহাড়ি ভোর</h3>
+        <p>ঠান্ডা হাওয়া, ভিউ পয়েন্ট আর ক্যাম্পফায়ার বা চা-বিরতির প্ল্যান।</p>
+      </div>
+      <div class="card spot" data-type="sea">
+        <h3>সমুদ্রের পাড়</h3>
+        <p>সানসেট ওয়াক, সি-ফুড ট্রাই আর আরামদায়ক উইকএন্ড ট্রিপ।</p>
+      </div>
+      <div class="card spot" data-type="forest">
+        <h3>সবুজ অরণ্য</h3>
+        <p>নেচার ট্রেইল, পাখি দেখা আর শান্ত পরিবেশে সময় কাটানো।</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Awara Traveller — বন্ধুদের সাথে ঘুরে বেড়ানোর প্রোজেক্ট
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const spots = document.querySelectorAll(".spot");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const type = btn.dataset.type;
+        spots.forEach((spot) => {
+          spot.style.display = type === "all" || spot.dataset.type === type ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
