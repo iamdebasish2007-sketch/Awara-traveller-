@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">Awara Traveller — Adventure &amp; Travel Guide</title>
+
+  <!-- Google Fonts: English (Playfair Display, Montserrat) + Bengali (Hind Siliguri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <a href="#top" class="logo" data-i18n="brand_name">AWARA TRAVELLER</a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#section-01" data-i18n="nav_destinations">Destinations</a>
+      <a href="#section-02" data-i18n="nav_guides">Travel Guides</a>
+      <a href="#section-03" data-i18n="nav_about">About Us</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Language Switcher Button -->
+      <button
+        type="button"
+        id="lang-toggle"
+        class="lang-btn"
+        aria-label="Switch language between English and Bengali"
+        data-lang="en"
+      >
+        <span class="lang-active">EN</span>
+        <span class="lang-divider">/</span>
+        <span class="lang-alt" data-i18n="switch_label">বাংলা</span>
+      </button>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-btn"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fixed Social Sidebar -->
+  <aside class="social-sidebar" aria-label="Social Links">
+    <span data-i18n="follow_us">Follow us</span>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">IG</a>
+    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YT</a>
+    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">FB</a>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section with Parallax Layers -->
+    <section class="hero" aria-label="Hero">
+      <div class="parallax-layer layer-sky" data-speed="0.15"></div>
+      <div class="parallax-layer layer-mountains" data-speed="0.3"></div>
+      <div class="parallax-layer layer-hiker" data-speed="0.5"></div>
+      <div class="hero-gradient"></div>
+
+      <div class="hero-content reveal">
+        <p class="eyebrow" data-i18n="hero_eyebrow">A TRAVEL GUIDE</p>
+        <h1 class="hero-title" data-i18n="hero_title">
+          Be Prepared For The Mountains And Beyond
+        </h1>
+        <a href="#section-01" class="scroll-down">
+          <span data-i18n="scroll_down">scroll down</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 01 -->
+    <section id="section-01" class="content-section reveal">
+      <div class="section-text">
+        <span class="bg-number" aria-hidden="true">01</span>
+        <p class="eyebrow" data-i18n="s1_eyebrow">GET STARTED</p>
+        <h2 data-i18n="s1_title">What level of traveler are you?</h2>
+        <p data-i18n="s1_desc">
+          Determining what level of hiker or traveler you are can be an important
+          tool when planning future trips. This hiking level guide helps you plan
+          according to terrain, distance, and pace.
+        </p>
+        <a href="#section-02" class="read-more">
+          <span data-i18n="read_more">read more</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="section-media">
+        <img
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+          alt="Mountain trail view"
+          data-i18n-alt="s1_alt"
+        />
+      </div>
+    </section>
+
+    <!-- Section 02 -->
+    <section id="section-02" class="content-section reverse reveal">
+      <div class="section-text">
+        <span class="bg-number" aria-hidden="true">02</span>
+        <p class="eyebrow" data-i18n="s2_eyebrow">TRAVEL ESSENTIALS</p>
+        <h2 data-i18n="s2_title">Picking the right Travel Gear!</h2>
+        <p data-i18n="s2_desc">
+          The nice thing about beginning your adventure with Awara Traveller is
+          that we provided guidance on packing smart. You do not need heavy gear
+          to start—just essentials suited to your route.
+        </p>
+        <a href="#section-03" class="read-more">
+          <span data-i18n="read_more">read more</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="section-media">
+        <img
+          src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=900&q=80"
+          alt="Traveler backpack and outdoor gear"
+          data-i18n-alt="s2_alt"
+        />
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section id="section-03" class="content-section reveal">
+      <div class="section-text">
+        <span class="bg-number" aria-hidden="true">03</span>
+        <p class="eyebrow" data-i18n="s3_eyebrow">WHERE YOU GO IS THE KEY</p>
+        <h2 data-i18n="s3_title">Understand Your Map &amp; Timing</h2>
+        <p data-i18n="s3_desc">
+          To start, check your route map and weather window before heading out.
+          Knowing sunrise times, trail conditions, and seasonal shifts keeps every
+          journey safe and memorable.
+        </p>
+        <a href="#top" class="read-more">
+          <span data-i18n="back_to_top">back to top</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+      <div class="section-media">
+        <img
+          src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"
+          alt="Night sky over mountain peaks"
+          data-i18n-alt="s3_alt"
+        />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a href="#top" class="logo" data-i18n="brand_name">AWARA TRAVELLER</a>
+      <p data-i18n="footer_tagline">
+        Get out there &amp; discover your next slope, mountain &amp; destination!
+      </p>
+      <p class="copyright" data-i18n="footer_copy">
+        Copyright © 2026 Awara Traveller. All rights reserved.
+      </p>
+    </div>
+
+    <div class="footer-columns">
+      <div>
+        <h3 data-i18n="footer_col1_title">More on The Blog</h3>
+        <ul>
+          <li><a href="#section-01" data-i18n="footer_col1_l1">About Awara Traveller</a></li>
+          <li><a href="#section-02" data-i18n="footer_col1_l2">Contributors &amp; Writers</a></li>
+          <li><a href="#section-03" data-i18n="footer_col1_l3">Write For Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer_col2_title">More on Awara Traveller</h3>
+        <ul>
+          <li><a href="#section-01" data-i18n="footer_col2_l1">The Team</a></li>
+          <li><a href="#section-02" data-i18n="footer_col2_l2">Travel Stories</a></li>
+          <li><a href="#section-03" data-i18n="footer_col2_l3">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
